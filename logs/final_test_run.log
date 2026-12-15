@@ -1,0 +1,38 @@
+============================================================
+  SBPIPE AUTOMATED TEST SUITE (TC01 - TC16)
+  Kernel: 5.15.163-edu | CPUs: 2 | Date: Tue Dec 15 15:35:40 UTC 2026
+============================================================
+[TC01] PASS - Module params (default=4096, custom=1024, reject=0) and auto /dev/sbpipe0,1
+[TC02] PASS - stream_open() / lseek() returns ESPIPE (sbpipe0: err=29, sbpipe1: err=29)
+[TC03] PASS - Two devices have independent buffers and states (r0=9, r1=14)
+[TC04] PASS - read() returns oldest bytes first, removes them, handles wrap-around (a=50 b=40 c=50 d=60)
+[TC05] PASS - read() blocks when empty with active writer and wakes on write (n1=8, woke after 204ms)
+[TC06] PASS - read() returns 0 (EOF) when empty and last writer closes (n2=0 (EOF), woke after 203ms)
+[TC07] PASS - write() stores maximum available bytes when free space < len (>64B) (first=20, partial=44, read=64)
+[TC08] PASS - write() blocks when buffer is full and wakes when reader drains (fill=64, woke after 209ms, n=10, rem=50)
+[TC09] PASS - Atomic <=64B writes never interleave across concurrent writers (4 writers x 250 x 64B = 64000B, 0 interleaved)
+[TC10] PASS - O_NONBLOCK returns -EAGAIN instead of sleeping (and 0 on EOF) (e_read=11, e_atomic=11, e_full=11, eof=0)
+[TC11] PASS - Signal interrupts sleeping read() and write() (-ERESTARTSYS -> EINTR) (read(ret=-1,err=4), write(ret=-1,err=4))
+[TC12] PASS - Invalid user pointer returns -EFAULT and leaves buffer unchanged (ew=14, er=14, preserved=12B)
+[TC13] PASS - poll() reports POLLIN/POLLOUT/POLLHUP and wakes blocking pollers (states=111111)
+--- Functional Suite Summary: 12 passed, 0 failed ---
+[TC14] PASS - rmmod refused while open; cleanly removed devices/class/major after close
+[TC15] Starting stress test: 4 writers + 4 readers on /dev/sbpipe0 (+1 pair on /dev/sbpipe1) for 60s...
+[TC15] Progress: 10/60s...
+[TC15] Progress: 20/60s...
+[TC15] Progress: 30/60s...
+[TC15] Progress: 40/60s...
+[TC15] Progress: 50/60s...
+[TC15] Progress: 60/60s...
+  Writer 0: sent=632920 frames (40506880 B), recv=632920, missing=0, dup=0
+  Writer 1: sent=623163 frames (39882432 B), recv=623163, missing=0, dup=0
+  Writer 2: sent=601388 frames (38488832 B), recv=601388, missing=0, dup=0
+  Writer 3: sent=616126 frames (39432064 B), recv=616126, missing=0, dup=0
+  Total sbpipe0: sent=2473597 frames (158310208 B), recv=2473597, missing=0, dup=0, corrupt=0, partial=0, werr=0, rerr=0
+  Parallel sbpipe1: verified=19837 frames, errors=0
+[TC15] PASS - 60s multi-threaded stress test: 0 lost, 0 duplicated, 0 corrupted/interleaved bytes
+[TC16] PASS - dmesg clean (no Oops, BUG, WARNING, KASAN or lock/sleep warnings)
+============================================================
+  FINAL RESULT: ALL TESTS PASSED (exit code 0)
+  Logs saved: test_run.log, dmesg_run.log
+============================================================

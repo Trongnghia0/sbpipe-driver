@@ -1,0 +1,9 @@
+[ 1027.159166] sbpipe: capacity must be greater than 0
+[ 1027.687993] sbpipe: registered 2 devices (major=248, minor=0..1, capacity=4096)
+[ 1028.376368] sbpipe: unregistered 2 devices
+[ 1028.837317] sbpipe: registered 2 devices (major=248, minor=0..1, capacity=1024)
+[ 1029.408467] sbpipe: unregistered 2 devices
+[ 1029.845951] sbpipe: registered 2 devices (major=248, minor=0..1, capacity=64)
+[ 1032.505576] sbpipe: unregistered 2 devices
+[ 1033.113178] sbpipe: registered 2 devices (major=248, minor=0..1, capacity=4096)
+[ 1094.166398] sbpipe: unregistered 2 devices

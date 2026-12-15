@@ -1,0 +1,25 @@
+=== BUGGY DRIVER: FUNCTIONAL SUITE (capacity=64) ===
+[TC02] PASS - stream_open() / lseek() returns ESPIPE (sbpipe0: err=29, sbpipe1: err=29)
+[TC03] PASS - Two devices have independent buffers and states (r0=9, r1=14)
+[TC04] PASS - read() returns oldest bytes first, removes them, handles wrap-around (a=50 b=40 c=50 d=60)
+[TC05] PASS - read() blocks when empty with active writer and wakes on write (n1=8, woke after 205ms)
+[TC06] PASS - read() returns 0 (EOF) when empty and last writer closes (n2=0 (EOF), woke after 203ms)
+[TC07] PASS - write() stores maximum available bytes when free space < len (>64B) (first=20, partial=44, read=64)
+[TC08] PASS - write() blocks when buffer is full and wakes when reader drains (fill=64, woke after 202ms, n=10, rem=50)
+[TC09] FAIL - Atomic <=64B writes never interleave across concurrent writers (interleaved at frame 131 byte 19)
+[TC10] PASS - O_NONBLOCK returns -EAGAIN instead of sleeping (and 0 on EOF) (e_read=11, e_atomic=11, e_full=11, eof=0)
+[TC11] PASS - Signal interrupts sleeping read() and write() (-ERESTARTSYS -> EINTR) (read(ret=-1,err=4), write(ret=-1,err=4))
+[TC12] PASS - Invalid user pointer returns -EFAULT and leaves buffer unchanged (ew=14, er=14, preserved=12B)
+[TC13] PASS - poll() reports POLLIN/POLLOUT/POLLHUP and wakes blocking pollers (states=111111)
+--- Functional Suite Summary: 11 passed, 1 failed ---
+
+=== BUGGY DRIVER: STRESS TEST 10s (capacity=4096) ===
+[TC15] Starting stress test: 4 writers + 4 readers on /dev/sbpipe0 (+1 pair on /dev/sbpipe1) for 10s...
+[TC15] Progress: 10/10s...
+  Writer 0: sent=224625 frames (14376000 B), recv=83639, missing=140986, dup=93180
+  Writer 1: sent=245324 frames (15700736 B), recv=122188, missing=123136, dup=108095
+  Writer 2: sent=247220 frames (15822080 B), recv=106119, missing=141101, dup=94375
+  Writer 3: sent=252537 frames (16162368 B), recv=120373, missing=132164, dup=241593
+  Total sbpipe0: sent=969706 frames (62061184 B), recv=432319, missing=537387, dup=537243, corrupt=154, partial=0, werr=0, rerr=0
+  Parallel sbpipe1: verified=2987 frames, errors=0
+[TC15] FAIL - Data integrity violation detected in stress test

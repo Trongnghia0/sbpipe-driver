@@ -1,0 +1,14 @@
+# Kernel module build artifacts
+driver/*.o
+driver/*.ko
+driver/*.mod
+driver/*.mod.c
+driver/*.mod.o
+driver/*.order
+driver/*.symvers
+driver/.*.cmd
+driver/.tmp_versions/
+
+# Compiled test binaries
+tests/test_suite
+tests/test_stress
